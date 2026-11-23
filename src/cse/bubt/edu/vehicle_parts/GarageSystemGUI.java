@@ -1,275 +1,235 @@
 package cse.bubt.edu.vehicle_parts;
 
 import javax.swing.*;
-import java.awt.*;
 import java.util.List;
 
 public class GarageSystemGUI {
 
-    private GarageService currentService;
+    public static GarageService service;
 
     // ================= SCREEN 2: WELCOME & CUSTOMER ENTRY =================
-    public void showWelcomeScreen() {
-        JFrame f = new JFrame("Screen 2: Welcome & Customer Entry");
+    public static void showWelcomeScreen() {
+        JFrame f = new JFrame("Screen 2: Welcome");
 
-        JLabel welcomeLabel = new JLabel("Welcome to our garage, how can I help you?", SwingConstants.CENTER);
-        welcomeLabel.setFont(new Font("Arial", Font.BOLD, 16));
-        welcomeLabel.setBounds(30, 25, 420, 30);
+        JLabel title = new JLabel("Welcome to our garage, how can I help you?");
+        JLabel l1 = new JLabel("My name is:");
+        JTextField t1 = new JTextField();
 
-        JLabel nameLabel = new JLabel("My name is:");
-        nameLabel.setFont(new Font("Arial", Font.PLAIN, 14));
-        nameLabel.setBounds(50, 75, 100, 30);
+        JButton btnA = new JButton("Option A: Repair Vehicle");
+        JButton btnB = new JButton("Option B: Repair and Change Part of Vehicle");
 
-        JTextField nameField = new JTextField();
-        nameField.setBounds(150, 75, 270, 30);
+        title.setBounds(80, 20, 320, 30);
+        l1.setBounds(40, 70, 90, 30);
+        t1.setBounds(130, 70, 270, 30);
+        btnA.setBounds(40, 120, 360, 35);
+        btnB.setBounds(40, 165, 360, 35);
 
-        JButton optionABtn = new JButton("Option A: Repair Vehicle");
-        optionABtn.setBounds(50, 130, 370, 38);
+        f.add(title);
+        f.add(l1); f.add(t1);
+        f.add(btnA); f.add(btnB);
 
-        JButton optionBBtn = new JButton("Option B: Repair and Change Part of Vehicle");
-        optionBBtn.setBounds(50, 180, 370, 38);
+        btnA.addActionListener(e -> {
+            String name = t1.getText().trim();
+            if (name.isEmpty()) {
+                JOptionPane.showMessageDialog(f, "Please enter your name!");
+            } else {
+                service = new GarageService(name, "Repair Vehicle");
+                f.dispose();
+                showVehicleAndPartsScreen();
+            }
+        });
 
-        f.add(welcomeLabel);
-        f.add(nameLabel);
-        f.add(nameField);
-        f.add(optionABtn);
-        f.add(optionBBtn);
+        btnB.addActionListener(e -> {
+            String name = t1.getText().trim();
+            if (name.isEmpty()) {
+                JOptionPane.showMessageDialog(f, "Please enter your name!");
+            } else {
+                service = new GarageService(name, "Repair and Change Part of Vehicle");
+                f.dispose();
+                showVehicleAndPartsScreen();
+            }
+        });
 
-        optionABtn.addActionListener(e -> proceedWithOption(f, nameField.getText().trim(), "Repair Vehicle"));
-        optionBBtn.addActionListener(e -> proceedWithOption(f, nameField.getText().trim(), "Repair and Change Part of Vehicle"));
-
-        f.setSize(490, 290);
+        f.setSize(450, 260);
         f.setLayout(null);
         f.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         f.setLocationRelativeTo(null);
         f.setVisible(true);
     }
 
-    private void proceedWithOption(JFrame currentFrame, String customerName, String serviceOption) {
-        if (customerName.isEmpty()) {
-            JOptionPane.showMessageDialog(currentFrame, "Please enter your name first!");
-            return;
-        }
-        // GarageService ক্লাসের অবজেক্ট তৈরি
-        this.currentService = new GarageService(customerName, serviceOption);
-        currentFrame.dispose();
-        showVehicleAndPartsScreen();
-    }
-
     // ================= SCREEN 3: VEHICLE & PARTS SELECTION =================
-    public void showVehicleAndPartsScreen() {
-        JFrame f = new JFrame("Screen 3: Vehicle & Parts Selection");
+    public static void showVehicleAndPartsScreen() {
+        JFrame f = new JFrame("Screen 3: Vehicle & Parts");
 
-        JLabel headerLabel = new JLabel("Customer: " + currentService.getCustomerName() + "  |  Service: " + currentService.getServiceType());
-        headerLabel.setFont(new Font("Arial", Font.BOLD, 13));
-        headerLabel.setBounds(25, 15, 520, 25);
+        JLabel info = new JLabel("Customer: " + service.getCustomerName() + " | " + service.getServiceType());
+        JLabel l1 = new JLabel("Select Vehicle:");
 
-        JLabel vLabel = new JLabel("Select Vehicle (8 Categories):");
-        vLabel.setBounds(25, 50, 200, 25);
-
-        // VehicleParts.getAllVehicles() কল করে ৮টি গাড়ির লিস্ট আনা হচ্ছে
         List<String> vehicles = VehicleParts.getAllVehicles();
-        JComboBox<String> vehicleCombo = new JComboBox<>(vehicles.toArray(new String[0]));
-        vehicleCombo.setSelectedIndex(-1);
-        vehicleCombo.setBounds(220, 50, 300, 28);
+        JComboBox<String> vBox = new JComboBox<>(vehicles.toArray(new String[0]));
+        vBox.setSelectedIndex(-1);
 
-        JLabel serviceChargeLabel = new JLabel("General Service Charge: Please select a vehicle");
-        serviceChargeLabel.setFont(new Font("Arial", Font.BOLD, 13));
-        serviceChargeLabel.setForeground(new Color(0, 102, 204));
-        serviceChargeLabel.setBounds(25, 90, 500, 25);
+        JLabel chargeLabel = new JLabel("Service Charge: 0 BDT");
 
-        // পার্টস সিলেকশন প্যানেল (Option B এর জন্য)
-        JPanel partsPanel = new JPanel(null);
-        partsPanel.setBorder(BorderFactory.createTitledBorder("Select Parts & Tier (Normal / Premium)"));
-        partsPanel.setBounds(25, 125, 500, 230);
-        partsPanel.setVisible(false);
+        // Option B এর পার্টস অংশ
+        JLabel l2 = new JLabel("Select Part:");
+        JComboBox<String> pBox = new JComboBox<>();
+        JButton addBtn = new JButton("+ Add Part");
 
-        JLabel pLabel = new JLabel("Select Part:");
-        pLabel.setBounds(15, 25, 85, 25);
-        JComboBox<String> partCombo = new JComboBox<>();
-        partCombo.setBounds(100, 25, 260, 28);
+        JLabel priceLabel = new JLabel("Normal: 0 BDT | Premium: 0 BDT");
+        JRadioButton rNormal = new JRadioButton("Normal", true);
+        JRadioButton rPremium = new JRadioButton("Premium");
+        ButtonGroup bg = new ButtonGroup();
+        bg.add(rNormal);
+        bg.add(rPremium);
 
-        JLabel priceInfoLabel = new JLabel("Price -> Normal (Standard): 0 BDT  |  Premium: 0 BDT");
-        priceInfoLabel.setFont(new Font("Arial", Font.BOLD, 12));
-        priceInfoLabel.setForeground(new Color(0, 128, 0));
-        priceInfoLabel.setBounds(15, 60, 470, 25);
+        JTextArea addedArea = new JTextArea();
+        addedArea.setEditable(false);
+        JScrollPane sp = new JScrollPane(addedArea);
 
-        JRadioButton normalRadio = new JRadioButton("Normal (Standard)", true);
-        normalRadio.setBounds(15, 90, 150, 25);
-        JRadioButton premiumRadio = new JRadioButton("Premium");
-        premiumRadio.setBounds(175, 90, 110, 25);
-        ButtonGroup tierGroup = new ButtonGroup();
-        tierGroup.add(normalRadio);
-        tierGroup.add(premiumRadio);
+        JButton startBtn = new JButton("Start Repairing");
 
-        JButton addPartBtn = new JButton("+ Add Part");
-        addPartBtn.setBounds(370, 25, 115, 28);
+        info.setBounds(30, 15, 450, 25);
+        l1.setBounds(30, 50, 110, 30);
+        vBox.setBounds(140, 50, 300, 30);
+        chargeLabel.setBounds(30, 85, 400, 25);
 
-        DefaultListModel<String> addedListModel = new DefaultListModel<>();
-        JList<String> addedList = new JList<>(addedListModel);
-        JScrollPane scrollPane = new JScrollPane(addedList);
-        scrollPane.setBounds(15, 122, 470, 92);
+        l2.setBounds(30, 125, 110, 30);
+        pBox.setBounds(140, 125, 190, 30);
+        addBtn.setBounds(340, 125, 100, 30);
 
-        partsPanel.add(pLabel);
-        partsPanel.add(partCombo);
-        partsPanel.add(priceInfoLabel);
-        partsPanel.add(normalRadio);
-        partsPanel.add(premiumRadio);
-        partsPanel.add(addPartBtn);
-        partsPanel.add(scrollPane);
+        priceLabel.setBounds(30, 160, 400, 25);
+        rNormal.setBounds(30, 190, 100, 25);
+        rPremium.setBounds(140, 190, 100, 25);
+        sp.setBounds(30, 225, 410, 90);
 
-        // Start Repairing বাটন (শুরুতে লুকানো থাকবে)
-        JButton startRepairBtn = new JButton("Start Repairing");
-        startRepairBtn.setFont(new Font("Arial", Font.BOLD, 14));
-        startRepairBtn.setBackground(new Color(40, 167, 69));
-        startRepairBtn.setForeground(Color.WHITE);
-        startRepairBtn.setBounds(170, 375, 210, 40);
-        startRepairBtn.setVisible(false);
+        startBtn.setBounds(140, 335, 180, 35);
 
-        f.add(headerLabel);
-        f.add(vLabel);
-        f.add(vehicleCombo);
-        f.add(serviceChargeLabel);
-        f.add(partsPanel);
-        f.add(startRepairBtn);
+        // শুরুতে পার্টস অপশন ও Start বাটন লুকানো থাকবে
+        l2.setVisible(false); pBox.setVisible(false); addBtn.setVisible(false);
+        priceLabel.setVisible(false); rNormal.setVisible(false); rPremium.setVisible(false);
+        sp.setVisible(false); startBtn.setVisible(false);
 
-        // গাড়ি সিলেক্ট হলে কী ঘটবে
-        vehicleCombo.addActionListener(e -> {
-            if (vehicleCombo.getSelectedItem() == null) return;
-            String selectedVehicle = vehicleCombo.getSelectedItem().toString();
+        f.add(info);
+        f.add(l1); f.add(vBox); f.add(chargeLabel);
+        f.add(l2); f.add(pBox); f.add(addBtn);
+        f.add(priceLabel); f.add(rNormal); f.add(rPremium);
+        f.add(sp); f.add(startBtn);
 
-            // GarageService-এ গাড়ি সেট করা হচ্ছে
-            currentService.setVehicle(selectedVehicle);
-            addedListModel.clear();
+        // গাড়ি সিলেক্ট করলে
+        vBox.addActionListener(e -> {
+            if (vBox.getSelectedItem() == null) return;
+            String v = vBox.getSelectedItem().toString();
+            service.setVehicle(v);
+            addedArea.setText("");
 
-            // VehicleParts.getServiceCharge() কল করে চার্জ দেখানো হচ্ছে
-            int charge = VehicleParts.getServiceCharge(selectedVehicle);
-            serviceChargeLabel.setText("General Service Charge (" + selectedVehicle + "): " + charge + " BDT");
+            int charge = VehicleParts.getServiceCharge(v);
+            chargeLabel.setText("Service Charge (" + v + "): " + charge + " BDT");
 
-            if (currentService.getServiceType().equals("Repair Vehicle")) {
-                // Option A: সাথে সাথে Start Repairing বাটন ভেসে উঠবে
-                partsPanel.setVisible(false);
-                startRepairBtn.setVisible(true);
+            if (service.getServiceType().equals("Repair Vehicle")) {
+                startBtn.setVisible(true);
             } else {
-                // Option B: ওই গাড়ির সব পার্টস লোড হবে, পার্টস অ্যাড করলে Start Repairing ভেসে উঠবে
-                partsPanel.setVisible(true);
-                startRepairBtn.setVisible(false);
-                partCombo.removeAllItems();
+                l2.setVisible(true); pBox.setVisible(true); addBtn.setVisible(true);
+                priceLabel.setVisible(true); rNormal.setVisible(true); rPremium.setVisible(true);
+                sp.setVisible(true); startBtn.setVisible(false);
 
-                List<String> parts = VehicleParts.getVehicleParts(selectedVehicle);
-                for (String pName : parts) {
-                    partCombo.addItem(pName);
+                pBox.removeAllItems();
+                for (String part : VehicleParts.getVehicleParts(v)) {
+                    pBox.addItem(part);
                 }
             }
         });
 
-        // পার্টস সিলেক্ট করলে পাশে Normal ও Premium দাম দেখানো হবে
-        partCombo.addActionListener(e -> {
-            if (vehicleCombo.getSelectedItem() == null || partCombo.getSelectedItem() == null) return;
-            String selectedVehicle = vehicleCombo.getSelectedItem().toString();
-            String selectedPart = partCombo.getSelectedItem().toString();
+        // পার্টস সিলেক্ট করলে দাম দেখাবে
+        pBox.addActionListener(e -> {
+            if (vBox.getSelectedItem() == null || pBox.getSelectedItem() == null) return;
+            String v = vBox.getSelectedItem().toString();
+            String p = pBox.getSelectedItem().toString();
 
-            int normalPrice = VehicleParts.getPartPrice(selectedVehicle, selectedPart, "Standard");
-            int premiumPrice = VehicleParts.getPartPrice(selectedVehicle, selectedPart, "Premium");
-
-            priceInfoLabel.setText("Price -> Normal (Standard): " + normalPrice + " BDT  |  Premium: " + premiumPrice + " BDT");
+            int normal = VehicleParts.getPartPrice(v, p, "Normal");
+            int premium = VehicleParts.getPartPrice(v, p, "Premium");
+            priceLabel.setText("Normal: " + normal + " BDT | Premium: " + premium + " BDT");
         });
 
-        // + Add Part বাটনে ক্লিক করলে পার্টস অ্যাড হবে এবং Start Repairing বাটন ভেসে উঠবে
-        addPartBtn.addActionListener(e -> {
-            if (partCombo.getSelectedItem() == null) return;
-            String selectedPart = partCombo.getSelectedItem().toString();
-            String tier = normalRadio.isSelected() ? "Standard" : "Premium";
+        // + Add Part বাটন ক্লিক করলে
+        addBtn.addActionListener(e -> {
+            if (pBox.getSelectedItem() == null) return;
+            String p = pBox.getSelectedItem().toString();
+            String tier = rNormal.isSelected() ? "Standard" : "Premium";
 
-            // GarageService.addPart() কল করা হচ্ছে
-            GarageService.PartItem addedItem = currentService.addPart(selectedPart, tier);
-            if (addedItem != null) {
-                addedListModel.addElement(addedItem.partName + " [" + addedItem.tier + "] - " + addedItem.price + " BDT");
-                startRepairBtn.setVisible(true);
+            GarageService.PartItem item = service.addPart(p, tier);
+            if (item != null) {
+                addedArea.append(item.partName + " (" + item.tier + ") - " + item.price + " BDT\n");
+                startBtn.setVisible(true);
             }
         });
 
-        // Start Repairing বাটনে ক্লিক করলে রিপেয়ার সম্পন্ন হয়ে Screen 4 (Cash Memo) ওপেন হবে
-        startRepairBtn.addActionListener(e -> {
-            currentService.startRepairing();
+        // Start Repairing বাটন ক্লিক করলে
+        startBtn.addActionListener(e -> {
+            service.startRepairing();
             f.dispose();
             showBillScreen();
         });
 
-        f.setSize(565, 480);
+        f.setSize(485, 430);
         f.setLayout(null);
         f.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         f.setLocationRelativeTo(null);
         f.setVisible(true);
     }
 
-    // ================= SCREEN 4: REPAIRING DONE & CASH MEMO =================
-    public void showBillScreen() {
-        JFrame f = new JFrame("Screen 4: Repairing Done & Cash Memo");
+    // ================= SCREEN 4: CASH MEMO =================
+    public static void showBillScreen() {
+        JFrame f = new JFrame("Screen 4: Cash Memo");
 
-        JLabel statusLabel = new JLabel("Status: Repair Completed!", SwingConstants.CENTER);
-        statusLabel.setFont(new Font("Arial", Font.BOLD, 16));
-        statusLabel.setForeground(new Color(0, 128, 0));
-        statusLabel.setBounds(30, 15, 460, 25);
+        JLabel title = new JLabel("Status: Repair Completed!");
+        JTextArea memo = new JTextArea(service.generateBillMemo());
+        memo.setEditable(false);
+        JScrollPane sp = new JScrollPane(memo);
 
-        JTextArea memoArea = new JTextArea();
-        memoArea.setEditable(false);
-        memoArea.setFont(new Font("Monospaced", Font.PLAIN, 12));
+        JButton payBtn = new JButton("Pay Bill");
 
-        // GarageService.generateBillMemo() কল করে সম্পূর্ণ ক্যাশ মেমো টেক্সট আনা হচ্ছে
-        memoArea.setText(currentService.generateBillMemo());
+        title.setBounds(150, 15, 200, 25);
+        sp.setBounds(30, 50, 410, 260);
+        payBtn.setBounds(165, 325, 130, 35);
 
-        JScrollPane scrollPane = new JScrollPane(memoArea);
-        scrollPane.setBounds(30, 50, 460, 300);
+        f.add(title);
+        f.add(sp);
+        f.add(payBtn);
 
-        JButton payBillBtn = new JButton("Pay Bill");
-        payBillBtn.setFont(new Font("Arial", Font.BOLD, 14));
-        payBillBtn.setBackground(new Color(0, 123, 255));
-        payBillBtn.setForeground(Color.WHITE);
-        payBillBtn.setBounds(180, 365, 160, 38);
-
-        f.add(statusLabel);
-        f.add(scrollPane);
-        f.add(payBillBtn);
-
-        payBillBtn.addActionListener(e -> {
+        payBtn.addActionListener(e -> {
             f.dispose();
             showThankYouScreen();
         });
 
-        f.setSize(535, 465);
+        f.setSize(485, 420);
         f.setLayout(null);
         f.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         f.setLocationRelativeTo(null);
         f.setVisible(true);
     }
 
-    // ================= SCREEN 5: THANK YOU & NEXT CUSTOMER =================
-    public void showThankYouScreen() {
+    // ================= SCREEN 5: THANK YOU =================
+    public static void showThankYouScreen() {
         JFrame f = new JFrame("Screen 5: Thank You");
 
-        JLabel thankLabel = new JLabel("Thank you for visiting our garage, " + currentService.getCustomerName() + "!", SwingConstants.CENTER);
-        thankLabel.setFont(new Font("Arial", Font.BOLD, 15));
-        thankLabel.setBounds(20, 45, 440, 30);
+        JLabel l1 = new JLabel("Thank you for visiting our garage, " + service.getCustomerName() + "!");
+        JLabel l2 = new JLabel("Payment received successfully.");
+        JButton nextBtn = new JButton("Ready for Next Customer");
 
-        JLabel subLabel = new JLabel("Your payment has been received successfully.", SwingConstants.CENTER);
-        subLabel.setBounds(20, 80, 440, 25);
+        l1.setBounds(60, 40, 350, 25);
+        l2.setBounds(125, 70, 250, 25);
+        nextBtn.setBounds(120, 115, 210, 35);
 
-        JButton nextCustomerBtn = new JButton("Ready for Next Customer");
-        nextCustomerBtn.setFont(new Font("Arial", Font.BOLD, 13));
-        nextCustomerBtn.setBounds(135, 130, 210, 38);
+        f.add(l1);
+        f.add(l2);
+        f.add(nextBtn);
 
-        f.add(thankLabel);
-        f.add(subLabel);
-        f.add(nextCustomerBtn);
-
-        nextCustomerBtn.addActionListener(e -> {
+        nextBtn.addActionListener(e -> {
             f.dispose();
-            // আবার Screen 2-তে ফিরে যাবে
             showWelcomeScreen();
         });
 
-        f.setSize(490, 240);
+        f.setSize(460, 220);
         f.setLayout(null);
         f.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         f.setLocationRelativeTo(null);

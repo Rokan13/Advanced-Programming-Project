@@ -4,6 +4,7 @@ import javax.swing.*;
 
 public class AuthSystem {
     public static String saveUser = "";
+    public static String saveEmail="";
     public static String savePass = "";
 
     // ================= REGISTRATION SCREEN =================
@@ -17,7 +18,10 @@ public class AuthSystem {
             JLabel l1 = new JLabel("User Name:");
             JTextField t1 = new JTextField();
 
-            JLabel l2 = new JLabel("Password:");
+            JLabel l2 = new JLabel("Email");
+            JTextField t2= new JTextField();
+
+            JLabel l3 = new JLabel("Password:");
             JPasswordField p = new JPasswordField();
 
             JButton regBtn = new JButton("Register");
@@ -27,24 +31,30 @@ public class AuthSystem {
             t1.setBounds(130, 50, 170, 30);
 
             l2.setBounds(40, 95, 90, 30);
-            p.setBounds(130, 95, 170, 30);
+            t2.setBounds(130,95,170,30);
 
-            regBtn.setBounds(70, 145, 100, 30);
-            goLoginBtn.setBounds(185, 145, 115, 30);
+            l3.setBounds(40,140,90,30);
+            p.setBounds(130, 140, 170, 30);
+
+            regBtn.setBounds(70, 190, 100, 30);
+            goLoginBtn.setBounds(185, 190, 115, 30);
 
             f.add(title);
             f.add(l1); f.add(t1);
-            f.add(l2); f.add(p);
+            f.add(l2); f.add(t2);
+            f.add(l3);f.add(p);
             f.add(regBtn); f.add(goLoginBtn);
 
             regBtn.addActionListener(e -> {
                 String u = t1.getText().trim();
+                String em = t2.getText().trim();
                 String pw = new String(p.getPassword());
 
-                if (u.isEmpty() || pw.isEmpty()) {
-                    JOptionPane.showMessageDialog(f, "Username and Password cannot be empty!");
+                if (u.isEmpty() || em.isEmpty()|| pw.isEmpty()) {
+                    JOptionPane.showMessageDialog(f, "Username , Email and Password cannot be empty!");
                 } else {
                     saveUser = u;
+                    saveEmail=em;
                     savePass = pw;
                     JOptionPane.showMessageDialog(f, "Registration Successful! Now please Login.");
                     f.dispose();
@@ -57,7 +67,7 @@ public class AuthSystem {
                 new Login();
             });
 
-            f.setSize(370, 240);
+            f.setSize(370, 285);
             f.setLayout(null);
             f.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
             f.setLocationRelativeTo(null);
@@ -73,6 +83,8 @@ public class AuthSystem {
             JLabel l1 = new JLabel("User Name");
             JTextField t1 = new JTextField();
 
+
+
             JLabel l2 = new JLabel("Password");
             JPasswordField p = new JPasswordField();
 
@@ -82,6 +94,7 @@ public class AuthSystem {
             l1.setBounds(40, 30, 90, 30);
             t1.setBounds(130, 30, 160, 30);
 
+
             l2.setBounds(40, 75, 90, 30);
             p.setBounds(130, 75, 160, 30);
 
@@ -90,6 +103,7 @@ public class AuthSystem {
 
             f.add(l1); f.add(t1);
             f.add(l2); f.add(p);
+
             f.add(b); f.add(backReg);
 
             b.addActionListener(e -> {
