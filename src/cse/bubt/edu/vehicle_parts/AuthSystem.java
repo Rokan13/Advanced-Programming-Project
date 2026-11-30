@@ -7,7 +7,7 @@ public class AuthSystem {
     public static String saveEmail="";
     public static String savePass = "";
 
-    // ================= REGISTRATION SCREEN =================
+    //registration
     public static class Registration {
         public Registration() {
             JFrame f = new JFrame("Staff Registration - Automotive Garage");
@@ -75,7 +75,7 @@ public class AuthSystem {
         }
     }
 
-    // ================= SCREEN 1: STAFF LOGIN =================
+    //Staf login
     public static class Login {
         public Login() {
             JFrame f = new JFrame("Screen 1: Staff Login");
@@ -95,8 +95,8 @@ public class AuthSystem {
             t1.setBounds(130, 30, 160, 30);
 
 
-            l2.setBounds(40, 75, 90, 30);
-            p.setBounds(130, 75, 160, 30);
+            l2.setBounds(40, 75, 90,30);
+            p.setBounds(130, 75, 160,30);
 
             b.setBounds(80, 125, 95, 30);
             backReg.setBounds(190, 125, 100, 30);
@@ -117,7 +117,6 @@ public class AuthSystem {
                     String loggedInName = isValidSaved ? saveUser : "Admin";
                     JOptionPane.showMessageDialog(f, "Login Successful! Welcome, " + loggedInName + "!");
                     f.dispose();
-                    // লগইন সফল হলে সরাসরি Screen 2 ওপেন হবে
                     new GarageSystemGUI().showWelcomeScreen();
                 } else {
                     JOptionPane.showMessageDialog(f, "Wrong Username or Password!");

@@ -7,7 +7,7 @@ public class GarageSystemGUI {
 
     public static GarageService service;
 
-    // ================= SCREEN 2: WELCOME & CUSTOMER ENTRY =================
+    // 2: welcome screen
     public static void showWelcomeScreen() {
         JFrame f = new JFrame("Screen 2: Welcome");
 
@@ -15,20 +15,20 @@ public class GarageSystemGUI {
         JLabel l1 = new JLabel("My name is:");
         JTextField t1 = new JTextField();
 
-        JButton btnA = new JButton("Option A: Repair Vehicle");
-        JButton btnB = new JButton("Option B: Repair and Change Part of Vehicle");
+        JButton bA = new JButton("Option A: Repair Vehicle");
+        JButton bB = new JButton("Option B: Repair and Change Part of Vehicle");
 
         title.setBounds(80, 20, 320, 30);
         l1.setBounds(40, 70, 90, 30);
         t1.setBounds(130, 70, 270, 30);
-        btnA.setBounds(40, 120, 360, 35);
-        btnB.setBounds(40, 165, 360, 35);
+        bA.setBounds(40, 120, 360, 35);
+        bB.setBounds(40, 165, 360, 35);
 
         f.add(title);
         f.add(l1); f.add(t1);
-        f.add(btnA); f.add(btnB);
+        f.add(bA); f.add(bB);
 
-        btnA.addActionListener(e -> {
+        bA.addActionListener(e -> {
             String name = t1.getText().trim();
             if (name.isEmpty()) {
                 JOptionPane.showMessageDialog(f, "Please enter your name!");
@@ -39,7 +39,7 @@ public class GarageSystemGUI {
             }
         });
 
-        btnB.addActionListener(e -> {
+        bB.addActionListener(e -> {
             String name = t1.getText().trim();
             if (name.isEmpty()) {
                 JOptionPane.showMessageDialog(f, "Please enter your name!");
@@ -57,7 +57,7 @@ public class GarageSystemGUI {
         f.setVisible(true);
     }
 
-    // ================= SCREEN 3: VEHICLE & PARTS SELECTION =================
+        // 3: select vehicle parts
     public static void showVehicleAndPartsScreen() {
         JFrame f = new JFrame("Screen 3: Vehicle & Parts");
 
@@ -70,7 +70,7 @@ public class GarageSystemGUI {
 
         JLabel chargeLabel = new JLabel("Service Charge: 0 BDT");
 
-        // Option B এর পার্টস অংশ
+        // option b parts
         JLabel l2 = new JLabel("Select Part:");
         JComboBox<String> pBox = new JComboBox<>();
         JButton addBtn = new JButton("+ Add Part");
@@ -104,7 +104,7 @@ public class GarageSystemGUI {
 
         startBtn.setBounds(140, 335, 180, 35);
 
-        // শুরুতে পার্টস অপশন ও Start বাটন লুকানো থাকবে
+        // parts & start button
         l2.setVisible(false); pBox.setVisible(false); addBtn.setVisible(false);
         priceLabel.setVisible(false); rNormal.setVisible(false); rPremium.setVisible(false);
         sp.setVisible(false); startBtn.setVisible(false);
@@ -115,7 +115,7 @@ public class GarageSystemGUI {
         f.add(priceLabel); f.add(rNormal); f.add(rPremium);
         f.add(sp); f.add(startBtn);
 
-        // গাড়ি সিলেক্ট করলে
+        // select car
         vBox.addActionListener(e -> {
             if (vBox.getSelectedItem() == null) return;
             String v = vBox.getSelectedItem().toString();
@@ -139,7 +139,7 @@ public class GarageSystemGUI {
             }
         });
 
-        // পার্টস সিলেক্ট করলে দাম দেখাবে
+
         pBox.addActionListener(e -> {
             if (vBox.getSelectedItem() == null || pBox.getSelectedItem() == null) return;
             String v = vBox.getSelectedItem().toString();
@@ -150,7 +150,7 @@ public class GarageSystemGUI {
             priceLabel.setText("Normal: " + normal + " BDT | Premium: " + premium + " BDT");
         });
 
-        // + Add Part বাটন ক্লিক করলে
+
         addBtn.addActionListener(e -> {
             if (pBox.getSelectedItem() == null) return;
             String p = pBox.getSelectedItem().toString();
@@ -163,7 +163,7 @@ public class GarageSystemGUI {
             }
         });
 
-        // Start Repairing বাটন ক্লিক করলে
+
         startBtn.addActionListener(e -> {
             service.startRepairing();
             f.dispose();
@@ -177,7 +177,7 @@ public class GarageSystemGUI {
         f.setVisible(true);
     }
 
-    // ================= SCREEN 4: CASH MEMO =================
+    //CASH memo
     public static void showBillScreen() {
         JFrame f = new JFrame("Screen 4: Cash Memo");
 
@@ -208,7 +208,7 @@ public class GarageSystemGUI {
         f.setVisible(true);
     }
 
-    // ================= SCREEN 5: THANK YOU =================
+    // last thank you screem
     public static void showThankYouScreen() {
         JFrame f = new JFrame("Screen 5: Thank You");
 
