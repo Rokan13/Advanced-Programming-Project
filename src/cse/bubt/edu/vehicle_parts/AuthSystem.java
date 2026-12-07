@@ -3,10 +3,6 @@ package cse.bubt.edu.vehicle_parts;
 import javax.swing.*;
 
 public class AuthSystem {
-    public static String saveUser = "";
-    public static String saveEmail="";
-    public static String savePass = "";
-
     //registration
     public static class Registration {
         public Registration() {
@@ -53,10 +49,12 @@ public class AuthSystem {
                 if (u.isEmpty() || em.isEmpty()|| pw.isEmpty()) {
                     JOptionPane.showMessageDialog(f, "Username , Email and Password cannot be empty!");
                 } else {
-                    saveUser = u;
-                    saveEmail=em;
-                    savePass = pw;
-                    JOptionPane.showMessageDialog(f, "Registration Successful! Now please Login.");
+                    if (DatabaseManager.register(u, em, pw)) {
+                        JOptionPane.showMessageDialog(f, "Registration Successful! Now please Login.");
+                    } else {
+                        JOptionPane.showMessageDialog(f, "This username already exists. Try another one.");
+                        return;
+                    }
                     f.dispose();
                     new Login();
                 }
@@ -110,11 +108,11 @@ public class AuthSystem {
                 String inputUser = t1.getText().trim();
                 String inputPass = new String(p.getPassword());
 
-                boolean isValidSaved = !saveUser.isEmpty() && inputUser.equals(saveUser) && inputPass.equals(savePass);
+                boolean isValidSaved = DatabaseManager.login(inputUser, inputPass);
                 boolean isDefaultAdmin = inputUser.equals("admin") && inputPass.equals("1234");
 
                 if (isValidSaved || isDefaultAdmin) {
-                    String loggedInName = isValidSaved ? saveUser : "Admin";
+                    String loggedInName = isValidSaved ? inputUser : "Admin";
                     JOptionPane.showMessageDialog(f, "Login Successful! Welcome, " + loggedInName + "!");
                     f.dispose();
                     new GarageSystemGUI().showWelcomeScreen();
@@ -137,6 +135,7 @@ public class AuthSystem {
     }
 
     public static void main(String[] args) {
+        DatabaseManager.init();
         new Registration();
     }
 }

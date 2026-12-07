@@ -28,3 +28,5 @@ bin/
 
 ### Mac OS ###
 .DS_Store
+garage.db
+Bill_*.pdf

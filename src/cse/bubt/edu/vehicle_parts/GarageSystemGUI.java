@@ -57,7 +57,7 @@ public class GarageSystemGUI {
         f.setVisible(true);
     }
 
-        // 3: select vehicle parts
+    // select vehicle parts
     public static void showVehicleAndPartsScreen() {
         JFrame f = new JFrame("Screen 3: Vehicle & Parts");
 
@@ -197,6 +197,11 @@ public class GarageSystemGUI {
         f.add(payBtn);
 
         payBtn.addActionListener(e -> {
+            try {
+                String memoText = service.generateBillMemo();
+                byte[] pdf = PdfMemo.fromText(memoText);
+                java.nio.file.Files.write(java.nio.file.Path.of("Bill_" + System.currentTimeMillis() + ".pdf"), pdf);
+            } catch (Exception ex) { ex.printStackTrace(); }
             f.dispose();
             showThankYouScreen();
         });
