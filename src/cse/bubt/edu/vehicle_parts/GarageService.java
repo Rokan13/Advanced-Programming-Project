@@ -1,4 +1,5 @@
 package cse.bubt.edu.vehicle_parts;
+
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
@@ -42,19 +43,13 @@ public class GarageService {
         return serviceType;
     }
 
-    public String getVehicleName() {
-        return vehicleName;
-    }
-
-    public void setVehicle(String vehicleName)
-    {
+    public void setVehicle(String vehicleName) {
         this.vehicleName = vehicleName;
         this.serviceCharge = VehicleParts.getServiceCharge(vehicleName);
         this.selectedParts.clear();
     }
 
-    public PartItem addPart(String partName, String tier)
-    {
+    public PartItem addPart(String partName, String tier) {
         if (this.vehicleName == null)
             return null;
         int price = VehicleParts.getPartPrice(this.vehicleName, partName, tier);
@@ -67,7 +62,7 @@ public class GarageService {
         this.status = "Repair Completed";
     }
 
-    // 0= serviceCharge, 1= partsTotal, 2 = grandTotal
+    // 0 = serviceCharge, 1 = partsTotal, 2 = grandTotal
     public int[] calculateBill() {
         int partsTotal = 0;
         for (PartItem item : selectedParts) {
