@@ -15,7 +15,7 @@ public class AuthSystem {
             JTextField t1 = new JTextField();
 
             JLabel l2 = new JLabel("Email");
-            JTextField t2= new JTextField();
+            JTextField t2 = new JTextField();
 
             JLabel l3 = new JLabel("Password:");
             JPasswordField p = new JPasswordField();
@@ -27,9 +27,9 @@ public class AuthSystem {
             t1.setBounds(130, 50, 170, 30);
 
             l2.setBounds(40, 95, 90, 30);
-            t2.setBounds(130,95,170,30);
+            t2.setBounds(130, 95, 170, 30);
 
-            l3.setBounds(40,140,90,30);
+            l3.setBounds(40, 140, 90, 30);
             p.setBounds(130, 140, 170, 30);
 
             regBtn.setBounds(70, 190, 100, 30);
@@ -38,7 +38,7 @@ public class AuthSystem {
             f.add(title);
             f.add(l1); f.add(t1);
             f.add(l2); f.add(t2);
-            f.add(l3);f.add(p);
+            f.add(l3); f.add(p);
             f.add(regBtn); f.add(goLoginBtn);
 
             regBtn.addActionListener(e -> {
@@ -46,17 +46,23 @@ public class AuthSystem {
                 String em = t2.getText().trim();
                 String pw = new String(p.getPassword());
 
-                if (u.isEmpty() || em.isEmpty()|| pw.isEmpty()) {
-                    JOptionPane.showMessageDialog(f, "Username , Email and Password cannot be empty!");
-                } else {
-                    if (DatabaseManager.register(u, em, pw)) {
-                        JOptionPane.showMessageDialog(f, "Registration Successful! Now please Login.");
-                    } else {
-                        JOptionPane.showMessageDialog(f, "This username already exists. Try another one.");
-                        return;
-                    }
+                if (u.isEmpty() || em.isEmpty() || pw.isEmpty()) {
+                    JOptionPane.showMessageDialog(f, "Username, Email and Password cannot be empty!");
+                    return;
+                }
+
+                if (DatabaseManager.userExists(u)) {
+                    JOptionPane.showMessageDialog(f, "This username already exists. Try another one.");
+                    return;
+                }
+
+                if (DatabaseManager.register(u, em, pw)) {
+                    JOptionPane.showMessageDialog(f, "Registration Successful! Now please Login.");
                     f.dispose();
                     new Login();
+                } else {
+                    JOptionPane.showMessageDialog(f,
+                            "Registration failed because of a database error.\nCheck the console for details.");
                 }
             });
 
@@ -73,15 +79,13 @@ public class AuthSystem {
         }
     }
 
-    //Staf login
+    //Staff login
     public static class Login {
         public Login() {
             JFrame f = new JFrame("Screen 1: Staff Login");
 
             JLabel l1 = new JLabel("User Name");
             JTextField t1 = new JTextField();
-
-
 
             JLabel l2 = new JLabel("Password");
             JPasswordField p = new JPasswordField();
@@ -92,16 +96,14 @@ public class AuthSystem {
             l1.setBounds(40, 30, 90, 30);
             t1.setBounds(130, 30, 160, 30);
 
-
-            l2.setBounds(40, 75, 90,30);
-            p.setBounds(130, 75, 160,30);
+            l2.setBounds(40, 75, 90, 30);
+            p.setBounds(130, 75, 160, 30);
 
             b.setBounds(80, 125, 95, 30);
             backReg.setBounds(190, 125, 100, 30);
 
             f.add(l1); f.add(t1);
             f.add(l2); f.add(p);
-
             f.add(b); f.add(backReg);
 
             b.addActionListener(e -> {
@@ -115,7 +117,7 @@ public class AuthSystem {
                     String loggedInName = isValidSaved ? inputUser : "Admin";
                     JOptionPane.showMessageDialog(f, "Login Successful! Welcome, " + loggedInName + "!");
                     f.dispose();
-                    new GarageSystemGUI().showWelcomeScreen();
+                    GarageSystemGUI.showWelcomeScreen();   // static method, no need for "new"
                 } else {
                     JOptionPane.showMessageDialog(f, "Wrong Username or Password!");
                 }

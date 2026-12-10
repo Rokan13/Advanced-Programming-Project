@@ -22,7 +22,7 @@ public class PdfMemo {
         String[] lines = text.replace("\r", "").split("\n", -1);
         int pageCount = Math.max(1, (lines.length + LINES_PER_PAGE - 1) / LINES_PER_PAGE);
 
-        // object numbers: 1 catalog, 2 pages, 3 font, then (page, content) pairs
+
         List<String> objs = new ArrayList<>();
         objs.add("<< /Type /Catalog /Pages 2 0 R >>");
 
@@ -74,7 +74,7 @@ public class PdfMemo {
         }
     }
 
-    // escape PDF special characters, replace non-ASCII with '?'
+
     private static String escape(String s) {
         StringBuilder sb = new StringBuilder();
         for (char ch : s.toCharArray()) {
