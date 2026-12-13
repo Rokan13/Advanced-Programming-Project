@@ -137,6 +137,10 @@ public class AuthSystem {
     }
 
     public static void main(String[] args) {
+        try {
+            UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
+        } catch (Exception ignored) {}
+
         DatabaseManager.init();
         new Registration();
     }

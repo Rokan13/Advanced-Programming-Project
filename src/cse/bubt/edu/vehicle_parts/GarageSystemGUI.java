@@ -17,16 +17,19 @@ public class GarageSystemGUI {
 
         JButton bA = new JButton("Option A: Repair Vehicle");
         JButton bB = new JButton("Option B: Repair and Change Part of Vehicle");
+        JButton logoutBtn = new JButton("Logout");
 
         title.setBounds(80, 20, 320, 30);
         l1.setBounds(40, 70, 90, 30);
         t1.setBounds(130, 70, 270, 30);
         bA.setBounds(40, 120, 360, 35);
         bB.setBounds(40, 165, 360, 35);
+        logoutBtn.setBounds(40, 215, 360, 35);
 
         f.add(title);
         f.add(l1); f.add(t1);
         f.add(bA); f.add(bB);
+        f.add(logoutBtn);
 
         bA.addActionListener(e -> {
             String name = t1.getText().trim();
@@ -50,7 +53,14 @@ public class GarageSystemGUI {
             }
         });
 
-        f.setSize(450, 260);
+        // logout: close this window and go back to the login page
+        logoutBtn.addActionListener(e -> {
+            service = null;
+            f.dispose();
+            new AuthSystem.Login();
+        });
+
+        f.setSize(450, 320);
         f.setLayout(null);
         f.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         f.setLocationRelativeTo(null);
@@ -213,7 +223,7 @@ public class GarageSystemGUI {
         f.setVisible(true);
     }
 
-    // last thank you screem
+    // last thank you screen
     public static void showThankYouScreen() {
         JFrame f = new JFrame("Screen 5: Thank You");
 
@@ -221,7 +231,7 @@ public class GarageSystemGUI {
         JLabel l2 = new JLabel("Payment received successfully.");
         JButton nextBtn = new JButton("Ready for Next Customer");
 
-        l1.setBounds(60, 40, 350, 25);
+        l1.setBounds(125, 40, 350, 25);
         l2.setBounds(125, 70, 250, 25);
         nextBtn.setBounds(120, 115, 210, 35);
 
